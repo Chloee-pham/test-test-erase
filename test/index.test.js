@@ -1,11 +1,12 @@
-import (describe) from "vitest";
+import { describe, expect, it } from "vitest";
+import { sayHello } from "../src/index.js";
 
-const ERROR_MESSAGES = {
-  NAME_MUST_BE_A_STRING: "Name must be a string"
-};
-
-describe ("testing sayHello", () => {
-  it("should return 'Hello Bob'when 'sayHello' is called", () => {
+describe("sayHello", () => {
+  it("capitalizes the supplied name", () => {
     expect(sayHello("Alice")).toBe("Hello, ALICE!");
+  });
+
+  it("rejects values that are not strings", () => {
+    expect(() => sayHello(42)).toThrow("Name must be a string");
   });
 });
