@@ -18,11 +18,38 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+          cache: "npm"
           cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Run tests
-        run: npm test
+        id: grade-result
+        run: |
+          npm test -- --run --reporter=json --outputFile=results.json || true
+          PASSED=$(node -e "const r=JSON.parse(require('fs').readFileSync('results.json'));console.log(r.numPassedTests)")
+          FAILED=$(node -e "const r=JSON.parse(require('fs').readFileSync('results.json'));console.log(r.numFailedTests)")
+          TOTAL=$(node -e "const r=JSON.parse(require('fs').readFileSync('results.json'));console.log(r.numTotalTests)")
+          echo "passed=$PASSED" >> $GITHUB_OUTPUT
+          echo "failed=$FAILED" >> $GITHUB_OUTPUT
+          echo "total=$TOTAL"   >> $GITHUB_OUTPUT
+          [ "$FAILED" = "0" ] || exit 1
+
+      - name: Notify Google Sheet
+        if: always()
+        run: |
+          curl --fail-with-body --no-location -X POST "https://script.google.com/macros/s/AKfycbxqiiMdhTKLtVrgWS7snXSfeYzV5GZ8ArtLcb2spP3WlSLpz0fr7yPdmvRYLfbmeDd9/exec" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"repo\": \"${{ github.repository }}\",
+              \"student\": \"${{ github.actor }}\",
+              \"tag\": \"${{ github.ref_name }}\",
+              \"status\": \"${{ job.status }}\",
+              \"milestone\": \"intro-part\",
+              \"passed\": \"${{ steps.grade-result.outputs.passed }}\",
+              \"failed\": \"${{ steps.grade-result.outputs.failed }}\",
+              \"total\": \"${{ steps.grade-result.outputs.total }}\",
+              \"run_url\": \"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
+            }" \
+            -w "\nHTTP %{http_code}\n"

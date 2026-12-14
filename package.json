@@ -1,8 +1,16 @@
 {
+  "name": "test-start",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
   "devDependencies": {
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
