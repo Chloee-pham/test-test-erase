@@ -4,7 +4,7 @@ export function sayHello(name) {
   if (typeof name !== "string") {
     throw new Error(ERROR_MESSAGES.stringError);
   }
-  // change this to an error !!!
+  // blabla
   return `Hello ${name.toUpperCase()}`;
 }
 
