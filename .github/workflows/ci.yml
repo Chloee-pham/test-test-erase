@@ -39,7 +39,7 @@ jobs:
       - name: Notify Google Sheet
         if: always()
         run: |
-          curl --fail-with-body --no-location -X POST "${{ secrets.AISHHHHH }}" \
+          curl --fail-with-body --no-location -X POST "https://script.google.com/macros/s/AKfycbxqiiMdhTKLtVrgWS7snXSfeYzV5GZ8ArtLcb2spP3WlSLpz0fr7yPdmvRYLfbmeDd9/exec" \
             -H "Content-Type: application/json" \
             -d "{
               \"repo\": \"${{ github.repository }}\",
