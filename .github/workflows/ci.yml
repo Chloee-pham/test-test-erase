@@ -39,7 +39,7 @@ jobs:
       - name: Notify Google Sheet
         if: always()
         run: |
-          curl --fail-with-body --no-location -X POST "${{ secrets.SHEETS_WEBHOOK_URL }}" \
+          curl --fail-with-body --no-location -X POST "${{ secrets.AISHHHHH }}" \
             -H "Content-Type: application/json" \
             -d "{
               \"repo\": \"${{ github.repository }}\",
